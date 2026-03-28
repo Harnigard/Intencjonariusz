@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Strona Intencji</title>
+    <style>
+        body {
+            background-color: #121212; /* Bardzo ciemne tło */
+            color: #e0e0e0;
+            font-family: sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-top: 50px;
+        }
+
+        .form-container {
+            background-color: #ffffff; /* Jasny formularz */
+            color: #000000;
+            padding: 20px;
+            border-radius: 12px;
+            width: 350px;
+            text-align: center;
+        }
+
+        label {
+            font-size: 0.8rem;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        textarea {
+            width: 100%;
+            height: 100px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            padding: 10px;
+            resize: none;
+            box-sizing: border-box;
+        }
+
+        .btn-add {
+            background-color: #2e7d32;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            margin-top: 15px;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        .donation-row {
+            display: flex;
+            gap: 10px;
+            margin-top: 30px;
+        }
+
+        .btn-donate {
+            background-color: #333;
+            color: white;
+            border: 1px solid #555;
+            padding: 10px 15px;
+            border-radius: 50px; /* Jajowaty kształt */
+            cursor: pointer;
+            min-width: 60px;
+            transition: 0.3s;
+        }
+
+        .btn-donate:hover {
+            background-color: #555;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="form-container">
+        <label>Twoja intencja</label>
+        <textarea maxlength="200" placeholder="Wpisz treść..."></textarea>
+        <button class="btn-add">Dodaj</button>
+    </div>
+
+
+<div style="margin-top: 15px; font-size: 12px; color: #555;">
+    <input type="checkbox" id="terms" required> 
+    Akceptuję <a href="javascript:void(0)" onclick="toggleRegulamin()" style="color: #2e7d32;">Regulamin</a>
+</div>
+
+<div id="regulamin-box" style="display:none; background: #f9f9f9; color: #333; padding: 15px; margin-top: 10px; border-radius: 8px; text-align: left; font-size: 11px; max-width: 350px;">
+    <strong>Regulamin serwisu:</strong><br>
+    1. Przekazane środki są bezzwrotną darowizną na wsparcie kanału i rozwój misji.<br>
+    2. Dodanie intencji nie gwarantuje określonego czasu jej realizacji.<br>
+    3. Kolejność wyświetlania/realizacji intencji zależy od wysokości wpłaty (priorytet dla wyższych kwot).<br>
+    4. Dokonując wpłaty, użytkownik oświadcza, że zapoznał się z zasadami i rezygnuje z prawa do zwrotu.
+</div>
+
+<script>
+function toggleRegulamin() {
+    var x = document.getElementById("regulamin-box");
+    x.style.display = (x.style.display === "none") ? "block" : "none";
+}
+</script>
+
+
+    <div class="donation-row">
+        <button class="btn-donate">5 zł</button>
+        <button class="btn-donate">10 zł</button>
+        <button class="btn-donate">20 zł</button>
+        <button class="btn-donate">50 zł</button>
+        <button class="btn-donate">100 zł</button>
+    </div>
+
+</body>
+</html>
